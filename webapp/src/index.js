@@ -6,7 +6,6 @@
 
     var PLUGIN_ID = 'io.gb.mmsocial';
     var MARKER_PROP = 'gb_mmsocial_urls';
-    var LEGACY_MARKER_PROP = 'bohica_social_urls';
     var LIST_PREFIX = 'messageAttachmentList_';
     var CARD_CLASS = 'gb-mmsocial-card';
     var RIBBON_CLASS = 'gb-mmsocial-ribbon';
@@ -263,7 +262,7 @@
     var retryTimers = {};
 
     function parseMarker(post) {
-        var raw = post && post.props ? (post.props[MARKER_PROP] || post.props[LEGACY_MARKER_PROP]) : null;
+        var raw = post && post.props ? post.props[MARKER_PROP] : null;
         var updateAt = (post && typeof post.update_at === 'number') ? post.update_at : 0;
         if (typeof raw !== 'string' || raw === '') {
             return {marker: null, urls: [], updateAt: updateAt};
