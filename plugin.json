@@ -1,0 +1,62 @@
+{
+  "id": "io.bohica.social",
+  "name": "GB.mmsocial",
+  "description": "Full-content link previews for X (posts & profiles), Reddit (full images), Instagram, Facebook, Babylon Bee, Not the Bee, optional YouTube, and smart website fallback, plus optional iPhone HEIC-to-JPEG conversion and channel/domain controls.",
+  "version": "26.12.7",
+  "min_server_version": "7.8.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/dist/plugin-linux-amd64"
+    }
+  },
+  "settings_schema": {
+    "header": "Configure GB.mmsocial link previews and HEIC image conversion. By default, previews are active in all channels (including Direct Messages) except Grok Bot Announce.",
+    "settings": [
+      {
+        "key": "ExcludedChannels",
+        "display_name": "Excluded Channels",
+        "type": "longtext",
+        "help_text": "Comma- or newline-separated channel IDs or channel names where GB.mmsocial previews are disabled. Defaults to Grok Bot Announce (abcdefghijklmnopqrstuvwxyz).",
+        "default": "abcdefghijklmnopqrstuvwxyz, grok-bot-announce"
+      },
+      {
+        "key": "BlockedDomains",
+        "display_name": "Blocked Domains",
+        "type": "longtext",
+        "help_text": "Comma- or newline-separated domains (for example: example.com) whose links will never be previewed. Subdomains are also matched.",
+        "default": ""
+      },
+      {
+        "key": "EnableFallbackPreviews",
+        "display_name": "Enable Fallback Website Previews",
+        "type": "bool",
+        "help_text": "Add OpenGraph fallback cards for other public websites only when Mattermost's built-in preview fails. Internal hosts (*.ts.net, *.example.lan, *.intranet.example, localhost, private/CGNAT IPs) are always excluded.",
+        "default": true
+      },
+      {
+        "key": "EnableNoembedFallback",
+        "display_name": "Allow noembed.com Last-Resort Fallback",
+        "type": "bool",
+        "help_text": "When fallback website previews are enabled and direct OpenGraph tags are unavailable for a public URL, query noembed.com as a last resort. Internal hosts and blocked domains are never sent to noembed.com.",
+        "default": true
+      },
+      {
+        "key": "EnableYouTubePreviews",
+        "display_name": "Enable YouTube Preview Cards",
+        "type": "bool",
+        "help_text": "Off by default because Mattermost 12.2.1 natively embeds YouTube videos and Shorts. Enabling this adds a second card alongside Mattermost's built-in player.",
+        "default": false
+      },
+      {
+        "key": "ConvertHEICToJPEG",
+        "display_name": "Convert HEIC Images to JPEG",
+        "type": "bool",
+        "help_text": "Automatically convert newly uploaded .heic/.heif photo attachments to full-resolution JPEG (quality 100, EXIF/GPS stripped, orientation applied) so they display inline on web and desktop. Existing posts are never modified.",
+        "default": true
+      }
+    ]
+  },
+  "webapp": {
+    "bundle_path": "webapp/dist/main.js"
+  }
+}

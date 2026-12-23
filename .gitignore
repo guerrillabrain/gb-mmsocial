@@ -1,0 +1,9 @@
+# build output
+server/dist/
+bundle/
+stage/
+*.tar.gz
+
+# local files
+.DS_Store
+node_modules/
