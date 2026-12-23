@@ -207,17 +207,17 @@ func TestSlashCommandLifecycle(t *testing.T) {
 	p.SetAPI(api)
 	p.config = defaultEffectiveConfig()
 
-	resp, err := p.ExecuteCommand(nil, &model.CommandArgs{ChannelId: "chan1", Command: "/bohica-social status"})
+	resp, err := p.ExecuteCommand(nil, &model.CommandArgs{ChannelId: "chan1", Command: "/gb-mmsocial status"})
 	require.Nil(t, err)
 	assert.Contains(t, resp.Text, "**ON**")
 	assert.False(t, p.isChannelExcluded("chan1", p.getConfig()))
 
-	resp, err = p.ExecuteCommand(nil, &model.CommandArgs{ChannelId: "chan1", Command: "/bohica-social off"})
+	resp, err = p.ExecuteCommand(nil, &model.CommandArgs{ChannelId: "chan1", Command: "/gb-mmsocial off"})
 	require.Nil(t, err)
 	assert.Contains(t, resp.Text, "**OFF**")
 	assert.True(t, p.isChannelExcluded("chan1", p.getConfig()))
 
-	resp, err = p.ExecuteCommand(nil, &model.CommandArgs{ChannelId: "chan1", Command: "/bohica-social on"})
+	resp, err = p.ExecuteCommand(nil, &model.CommandArgs{ChannelId: "chan1", Command: "/gb-mmsocial on"})
 	require.Nil(t, err)
 	assert.Contains(t, resp.Text, "**ON**")
 	assert.False(t, p.isChannelExcluded("chan1", p.getConfig()))
@@ -272,12 +272,12 @@ func TestFallbackOnlyWhenMattermostFails(t *testing.T) {
 func TestStripOwnCardsPreservesOtherPlugins(t *testing.T) {
 	atts := []*model.MessageAttachment{
 		{Title: "Old X Plugin", TitleLink: "https://x.com/a/status/1"},
-		{Title: "BOHICA X Card", TitleLink: "https://x.com/a/status/1"},
+		{Title: "Other X Card", TitleLink: "https://x.com/a/status/1"},
 		{Title: "Other Plugin", TitleLink: "https://other.example/1"},
 	}
 	kept := stripOwnCards(atts, []string{"https://x.com/a/status/1"})
 	require.Len(t, kept, 2)
-	assert.Equal(t, "BOHICA X Card", kept[0].Title)
+	assert.Equal(t, "Other X Card", kept[0].Title)
 	assert.Equal(t, "Other Plugin", kept[1].Title)
 }
 
@@ -366,8 +366,8 @@ func TestHEICWorkflowAndSafeguards(t *testing.T) {
 }
 
 func TestLiveFetches(t *testing.T) {
-	if os.Getenv("BOHICA_LIVE_TESTS") != "1" {
-		t.Skip("set BOHICA_LIVE_TESTS=1 to run live network tests")
+	if os.Getenv("GB_LIVE_TESTS") != "1" {
+		t.Skip("set GB_LIVE_TESTS=1 to run live network tests")
 	}
 	p := &Plugin{}
 	p.initClients()

@@ -1,15 +1,16 @@
 // GB.mmsocial webapp: draws the approved "Header Ribbon" frame on GB.mmsocial preview cards.
-// Cards are identified by the post prop "bohica_social_urls", which the server writes with the
+// Cards are identified by the post prop "gb_mmsocial_urls", which the server writes with the
 // title links of the cards it added. Other attachments and Mattermost's own previews are untouched.
 (function () {
     'use strict';
 
-    var PLUGIN_ID = 'io.bohica.social';
-    var MARKER_PROP = 'bohica_social_urls';
+    var PLUGIN_ID = 'io.gb.mmsocial';
+    var MARKER_PROP = 'gb_mmsocial_urls';
+    var LEGACY_MARKER_PROP = 'bohica_social_urls';
     var LIST_PREFIX = 'messageAttachmentList_';
-    var CARD_CLASS = 'bohica-social-card';
-    var RIBBON_CLASS = 'bohica-social-ribbon';
-    var STYLE_ID = 'bohica-social-ribbon-style';
+    var CARD_CLASS = 'gb-mmsocial-card';
+    var RIBBON_CLASS = 'gb-mmsocial-ribbon';
+    var STYLE_ID = 'gb-mmsocial-ribbon-style';
     var MAX_FETCH_ATTEMPTS = 2;
     var FETCH_COOLDOWN_MS = 1500;
     var POST_ID_RE = /^[a-z0-9]{26}$/;
@@ -105,7 +106,7 @@
     function makeRibbon(platform, color) {
         var r = document.createElement('div');
         r.className = RIBBON_CLASS;
-        r.setAttribute('data-bohica-social', platform.kind);
+        r.setAttribute('data-gb-mmsocial', platform.kind);
         r.setAttribute('aria-hidden', 'true');
         if (color) {
             r.style.background = color;
@@ -216,8 +217,8 @@
                 ribbon = makeRibbon(platform, color);
                 content.insertBefore(ribbon, content.firstChild);
             } else {
-                if (ribbon.getAttribute('data-bohica-social') !== platform.kind) {
-                    ribbon.setAttribute('data-bohica-social', platform.kind);
+                if (ribbon.getAttribute('data-gb-mmsocial') !== platform.kind) {
+                    ribbon.setAttribute('data-gb-mmsocial', platform.kind);
                     var path = ribbon.querySelector('svg path');
                     if (path) {
                         path.setAttribute('d', ICONS[platform.kind] || ICONS.web);
@@ -262,7 +263,7 @@
     var retryTimers = {};
 
     function parseMarker(post) {
-        var raw = post && post.props ? post.props[MARKER_PROP] : null;
+        var raw = post && post.props ? (post.props[MARKER_PROP] || post.props[LEGACY_MARKER_PROP]) : null;
         var updateAt = (post && typeof post.update_at === 'number') ? post.update_at : 0;
         if (typeof raw !== 'string' || raw === '') {
             return {marker: null, urls: [], updateAt: updateAt};
@@ -668,7 +669,7 @@
     }
 
     function makeAttachmentHookComponent() {
-        return function BohicaSocialAttachmentHook(props) {
+        return function GbMmsocialAttachmentHook(props) {
             var postId = props && props.postId ? String(props.postId) : '';
             var React = window.React;
             if (React && typeof React.useEffect === 'function') {

@@ -15,7 +15,11 @@ import (
 
 const (
 	pluginVersion = "26.12.7"
-	markerProp    = "bohica_social_urls"
+	markerProp    = "gb_mmsocial_urls"
+	// legacyMarkerProp is the marker written by earlier builds. It is still read so
+	// cards on posts created before the rename stay recognized, and it is removed
+	// whenever the plugin rewrites a post.
+	legacyMarkerProp = "bohica_social_urls"
 )
 
 type Plugin struct {
@@ -187,6 +191,9 @@ func removeLinkPreview(post *model.Post) bool {
 func readMarkerURLs(post *model.Post) []string {
 	raw, _ := post.GetProp(markerProp).(string)
 	if raw == "" {
+		raw, _ = post.GetProp(legacyMarkerProp).(string)
+	}
+	if raw == "" {
 		return nil
 	}
 	var urls []string
@@ -302,6 +309,7 @@ func (p *Plugin) process(postID string) {
 	preserved = append(preserved, newAtts...)
 	updated.AddProp(model.PostPropsAttachments, preserved)
 	updated.AddProp(markerProp, encodeMarkerURLs(attachedURLs))
+	updated.DelProp(legacyMarkerProp)
 	if _, appErr = p.updatePostSilently(updated); appErr != nil {
 		p.API.LogError("GB.mmsocial post update failed", "post_id", postID, "error", appErr.Error())
 	}
@@ -410,6 +418,7 @@ func (p *Plugin) removeOwnCards(post *model.Post, ownURLs []string) {
 		updated.AddProp(model.PostPropsAttachments, atts)
 	}
 	updated.DelProp(markerProp)
+	updated.DelProp(legacyMarkerProp)
 	if _, appErr := p.updatePostSilently(updated); appErr != nil {
 		p.API.LogError("GB.mmsocial card removal failed", "post_id", post.Id, "error", appErr.Error())
 	}

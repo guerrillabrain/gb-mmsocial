@@ -15,16 +15,16 @@ Preview cards get a "Header Ribbon" frame drawn by the plugin's webapp bundle. T
 cd server
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/plugin-linux-amd64 .
 cd ..
-mkdir -p bundle/io.bohica.social/server/dist bundle/io.bohica.social/webapp/dist
-cp plugin.json bundle/io.bohica.social/
-cp server/dist/plugin-linux-amd64 bundle/io.bohica.social/server/dist/
-cp webapp/dist/main.js bundle/io.bohica.social/webapp/dist/
-tar -czf io.bohica.social-$(python3 -c "import json;print(json.load(open('plugin.json'))['version'])").tar.gz -C bundle io.bohica.social
+mkdir -p bundle/io.gb.mmsocial/server/dist bundle/io.gb.mmsocial/webapp/dist
+cp plugin.json bundle/io.gb.mmsocial/
+cp server/dist/plugin-linux-amd64 bundle/io.gb.mmsocial/server/dist/
+cp webapp/dist/main.js bundle/io.gb.mmsocial/webapp/dist/
+tar -czf io.gb.mmsocial-$(python3 -c "import json;print(json.load(open('plugin.json'))['version'])").tar.gz -C bundle io.gb.mmsocial
 ```
 
 The webapp bundle in `webapp/dist/main.js` is plain JavaScript and needs no build step. Keep it identical to `webapp/src/index.js`.
 
-Run the tests with `cd server && go test ./...`. Tests that reach the network are skipped unless `BOHICA_LIVE_TESTS=1` is set.
+Run the tests with `cd server && go test ./...`. Tests that reach the network are skipped unless `GB_LIVE_TESTS=1` is set.
 
 ## Install
 
@@ -41,7 +41,7 @@ Upload the bundle in System Console > Plugins, or place it in the plugin file st
 
 ## Slash command
 
-`/bohica-social [off|on|status]` turns previews off or on for the current channel, or shows their status.
+`/gb-mmsocial [off|on|status]` turns previews off or on for the current channel, or shows their status.
 
 ## Layout
 

@@ -14,7 +14,7 @@ const (
 
 	defaultExcludedChannels = "abcdefghijklmnopqrstuvwxyz, grok-bot-announce"
 	kvChannelDisabledPrefix = "channel_disabled:"
-	slashCommandTrigger     = "bohica-social"
+	slashCommandTrigger     = "gb-mmsocial"
 )
 
 // Configuration holds System Console settings for GB.mmsocial.
@@ -206,7 +206,7 @@ func (p *Plugin) ExecuteCommand(_ *plugin.Context, args *model.CommandArgs) (*mo
 		if appErr := p.API.KVSet(key, []byte("true")); appErr != nil {
 			return ephemeral("Failed to disable GB.mmsocial previews in this channel: " + appErr.Error())
 		}
-		return ephemeral("GB.mmsocial link previews are now **OFF** in this channel. Run `/bohica-social on` to re-enable them.")
+		return ephemeral("GB.mmsocial link previews are now **OFF** in this channel. Run `/gb-mmsocial on` to re-enable them.")
 
 	case "on", "enable":
 		if appErr := p.API.KVDelete(key); appErr != nil {
@@ -222,16 +222,16 @@ func (p *Plugin) ExecuteCommand(_ *plugin.Context, args *model.CommandArgs) (*mo
 		byKV := p.isChannelDisabledByKV(chID)
 		switch {
 		case byCfg && byKV:
-			return ephemeral("GB.mmsocial link previews are **OFF** in this channel (excluded in System Console and disabled via `/bohica-social off`).")
+			return ephemeral("GB.mmsocial link previews are **OFF** in this channel (excluded in System Console and disabled via `/gb-mmsocial off`).")
 		case byCfg:
 			return ephemeral("GB.mmsocial link previews are **OFF** in this channel (excluded in System Console settings).")
 		case byKV:
-			return ephemeral("GB.mmsocial link previews are **OFF** in this channel (disabled via `/bohica-social off`). Run `/bohica-social on` to re-enable.")
+			return ephemeral("GB.mmsocial link previews are **OFF** in this channel (disabled via `/gb-mmsocial off`). Run `/gb-mmsocial on` to re-enable.")
 		default:
-			return ephemeral("GB.mmsocial link previews are **ON** in this channel. Run `/bohica-social off` to disable them here.")
+			return ephemeral("GB.mmsocial link previews are **ON** in this channel. Run `/gb-mmsocial off` to disable them here.")
 		}
 
 	default:
-		return ephemeral("Usage: `/bohica-social [off|on|status]`")
+		return ephemeral("Usage: `/gb-mmsocial [off|on|status]`")
 	}
 }

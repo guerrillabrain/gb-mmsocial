@@ -1,4 +1,4 @@
-module github.com/bohica/bohica-social-plugin
+module github.com/guerrillabrain/gb-mmsocial
 
 go 1.27.5
 
